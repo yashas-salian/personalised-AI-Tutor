@@ -1,0 +1,36 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User{
+  id Int @id @default(autoincrement())
+  Username String @default("Yashas")
+  Email String @unique
+  Password String
+  Std String @default("10")
+  Level String @default("Beginner")
+  topic Topic[]
+}
+
+model Topic{
+  id Int @id @default(autoincrement())
+  userID Int
+  Name String @unique
+  currentLevel String @default("Beginner")
+  user User @relation(fields: [userID], references: [id])
+  subtopic subTopic[]
+}
+
+model subTopic{
+  id Int @id @default(autoincrement())
+  topicName String
+  Name String @unique
+  isWeak Boolean @default(true)
+  score Int @default(-1)
+  topic Topic @relation(fields: [topicName],references: [Name])
+}
